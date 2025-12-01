@@ -1,0 +1,73 @@
+/* Dashboard Synchronization Notification Styles */
+
+#sync-notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+    pointer-events: none;
+}
+
+.sync-notification {
+    background: white;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: syncSlideIn 0.3s ease;
+    font-size: 0.95rem;
+    pointer-events: auto;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sync-notification.sync-success {
+    border-left: 4px solid #06d6a0;
+    color: #06d6a0;
+    font-weight: 500;
+}
+
+.sync-notification.sync-error {
+    border-left: 4px solid #e74c3c;
+    color: #e74c3c;
+    font-weight: 500;
+}
+
+.sync-notification.sync-info {
+    border-left: 4px solid #3498db;
+    color: #3498db;
+    font-weight: 500;
+}
+
+.sync-notification.sync-warning {
+    border-left: 4px solid #f39c12;
+    color: #f39c12;
+    font-weight: 500;
+}
+
+@keyframes syncSlideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    #sync-notification-container {
+        top: 10px;
+        right: 10px;
+        max-width: calc(100vw - 20px);
+    }
+
+    .sync-notification {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+    }
+}
